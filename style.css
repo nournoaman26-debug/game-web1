@@ -1,0 +1,51 @@
+:root{
+  --bg1: #07120e;
+  --bg2: #072b1f;
+  --panel: rgba(0,0,0,0.45);
+  --green1: #0b3d2e;
+  --green2: #146b3a;
+  --accent: #a7f3d0;
+  --tile-gap: 10px;
+}
+*{box-sizing:border-box;font-family: 'Segoe UI', Tahoma, sans-serif}
+html,body,#app{height:100%;margin:0;padding:0;background:linear-gradient(180deg,var(--bg1),var(--bg2))}
+
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;padding:18px 24px;color:var(--accent);
+  background:linear-gradient(90deg, rgba(0,0,0,0.25), rgba(0,0,0,0.05));
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.title{font-size:20px;font-weight:700;display:flex;gap:10px;align-items:center}
+.controls{display:flex;gap:8px}
+.btn{background:linear-gradient(180deg,var(--green2),#0f5b37);border:none;color:white;padding:8px 12px;border-radius:8px;cursor:pointer}
+.btn.small{padding:6px 10px;font-size:14px}
+.btn:active{transform:translateY(1px)}
+main{display:flex;flex-direction:column;align-items:center;padding:28px}
+#board-wrap{background:var(--panel);padding:20px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.6);min-width:320px}
+#board{display:grid;gap:var(--tile-gap);width: min(90vmin,520px);height:min(90vmin,520px);}
+
+.tile{
+  display:flex;align-items:center;justify-content:center;font-weight:700;
+  font-size:1.6rem;color:var(--accent);border-radius:12px;user-select:none;
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(0,0,0,0.12));
+  box-shadow: inset 0 0 0 1000px rgba(0,0,0,0.12);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.tile.empty{background:transparent;box-shadow:none;opacity:0.25}
+.tile .num{display:inline-block;padding-left:6px}
+.tile .snake{font-size:1.1rem;margin-right:8px}
+
+#info{display:flex;gap:20px;color:var(--accent);margin-top:14px;align-items:center}
+#status{opacity:0.9}
+.footer{color:rgba(255,255,255,0.06);text-align:center;padding:18px;font-size:13px}
+
+/* modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.45)}
+.hidden{display:none}
+.modal-inner{background:linear-gradient(180deg,#08221a,#062014);padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);min-width:260px;color:var(--accent)}
+.level-buttons{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.level-btn{background:linear-gradient(180deg,#154d38,#0f3a28);border:none;color:white;padding:10px;border-radius:8px;cursor:pointer}
+.level-btn:active{transform:translateY(1px)}
+@media (min-width:600px){
+  .level-buttons{flex-direction:row}
+}
